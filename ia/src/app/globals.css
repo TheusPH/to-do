@@ -1,0 +1,56 @@
+/**
+ * src/app/globals.css
+ * ------------------------------------------------------------
+ * CSS global do projeto.
+ *
+ * Por que existe?
+ * - No App Router, esse arquivo normalmente é importado no layout.tsx
+ *   e aplica estilos para o app inteiro.
+ *
+ * Para onde vai?
+ * - Importado em src/app/layout.tsx (logo, vale para todas as páginas).
+ */
+
+/* Import do Tailwind v4 (o próprio Tailwind injeta as utilities aqui). */
+@import 'tailwindcss';
+
+/**
+ * :root = escopo global (variáveis CSS disponíveis no app todo).
+ * A ideia é centralizar cores e facilitar tema claro/escuro.
+ */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+/**
+ * @theme inline (Tailwind v4):
+ * - Mapeia variáveis do Tailwind para suas variáveis CSS.
+ * - Assim você consegue usar as fontes/cores de forma consistente.
+ */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/**
+ * Se o usuário estiver com tema escuro no sistema, você pode trocar cores aqui.
+ * (No seu arquivo atual está igual ao tema claro, mas está pronto para ajustar.)
+ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #ffffff;
+    --foreground: #171717;
+  }
+}
+
+/**
+ * Estilos base do body (vale para o site inteiro).
+ */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
